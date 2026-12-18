@@ -1,0 +1,53 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Model weights & Hugging Face cache (kept local to project)
+models_cache/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+
+# Generated outputs & temporary media
+data/outputs/*
+!data/outputs/.gitkeep
+data/outputs/audio/
+data/outputs/clips/
+data/outputs/final/
+data/outputs/temp/
+*.mp4
+*.wav
+*.flac
+*.mp3
+
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

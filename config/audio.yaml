@@ -1,0 +1,12 @@
+# Audio & TTS narration settings.
+
+sample_rate: 24000
+channels: 1
+output_format: "wav"
+
+# Silence padding added after narration when merging with video (seconds).
+trailing_silence_seconds: 0.25
+
+# Normalize merged narration loudness with ffmpeg loudnorm filter.
+normalize_loudness: true
+target_lufs: -16.0

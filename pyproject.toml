@@ -1,0 +1,105 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "script2video"
+version = "0.1.0"
+description = "Turn a structured text script into an MP4 with AI-generated video clips and voiceover, tuned for 8 GB RTX 50-series laptops."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "script2video contributors" }]
+dependencies = [
+    # Configuration & validation
+    "pydantic==2.10.6",
+    "pydantic-settings==2.7.1",
+    "PyYAML==6.0.2",
+    "python-dotenv==1.0.1",
+    # CLI & UX
+    "typer==0.15.1",
+    "rich==13.9.4",
+    # System monitoring
+    "psutil==6.1.1",
+    # Audio I/O
+    "soundfile==0.13.1",
+    "numpy==2.1.3",
+    # Hugging Face & safetensors (supply-chain safe weights only)
+    "huggingface-hub==0.28.1",
+    "safetensors==0.5.2",
+    "accelerate==1.3.0",
+    "transformers==4.48.3",
+    "diffusers==0.33.1",
+    "sentencepiece==0.2.1",
+    "einops==0.8.1",
+    "ftfy==6.3.1",
+    "imageio==2.37.0",
+    "imageio-ffmpeg==0.6.0",
+    "Pillow==11.1.0",
+    # Default TTS engines: Edge TTS (pure Python) and Kokoro
+    "edge-tts==7.4.2",
+    "kokoro==0.9.4",
+    "misaki[en]==0.9.4",
+]
+
+[project.optional-dependencies]
+# PyTorch with CUDA 12.8+ is installed explicitly by scripts/setup.ps1
+# from the PyTorch cu128 wheel index (required for NVIDIA Blackwell / RTX 5060).
+cuda = [
+    "torch==2.7.0",
+    "torchvision==0.22.0",
+    "torchaudio==2.7.0",
+]
+dev = [
+    "pytest==8.3.4",
+    "pytest-cov==6.0.0",
+    "ruff==0.9.6",
+    "black==25.1.0",
+    "mypy==1.15.0",
+    "types-PyYAML==6.0.12.20241230",
+    "types-psutil==6.1.0.20241221",
+]
+
+[project.scripts]
+script2video = "script2video.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "N",
+    "W",
+]
+ignore = [
+    "E501",  # handled by black
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: tests that require heavy ML dependencies or GPU hardware",
+]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+strict = false

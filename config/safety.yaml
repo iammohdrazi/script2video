@@ -1,0 +1,33 @@
+# Hardware, thermal, and supply-chain safety guardrails.
+
+# Preflight minimum free resources (abort cleanly if not met).
+min_free_ram_gb: 6.0
+min_free_vram_gb: 6.0
+min_free_disk_gb: 30.0
+require_cuda: true
+cuda_device_index: 0
+
+# Hard generation limits (protect 8 GB VRAM & 16 GB RAM laptop).
+max_width: 854
+max_height: 480
+max_clip_seconds: 4.5
+max_frames_per_clip: 73
+max_scenes_per_run: 20
+max_clip_retries: 2
+
+# Thermal protection (monitored via nvidia-smi).
+scene_cooldown_seconds: 8.0
+max_gpu_temp_c: 83
+resume_gpu_temp_c: 72
+thermal_poll_interval_seconds: 5.0
+thermal_max_wait_seconds: 300.0
+
+# Supply-chain safety.
+safetensors_only: true
+trust_remote_code: false
+require_allowlisted_repo: true
+require_pinned_revision: false
+enforce_huggingface_host: true
+
+# Resume behavior: skip scene artifacts that already exist on disk.
+resume_enabled: true

@@ -1,0 +1,38 @@
+# Video generation & memory optimization settings (8 GB VRAM defaults).
+
+# Target output dimensions (width x height, must be multiples of 16).
+width: 640
+height: 352
+
+# Frames per second for generated clips and final output.
+fps: 12
+
+# Target clip duration in seconds (capped by safety.max_clip_seconds).
+default_clip_seconds: 2.5
+
+# Seed for reproducibility (null for random per scene).
+seed: 42
+
+# Memory optimization flags for 8 GB VRAM laptops.
+use_cpu_offload: true
+enable_vae_tiling: true
+enable_vae_slicing: true
+enable_attention_slicing: true
+
+# Fallback dimensions/frames used when retrying after a CUDA OOM error.
+oom_fallback_width: 640
+oom_fallback_height: 352
+oom_fallback_fps: 12
+oom_fallback_seconds: 2.5
+
+# ffmpeg encoding settings for final output.
+video_codec: "libx264"
+pixel_format: "yuv420p"
+crf: 20
+preset: "medium"
+audio_codec: "aac"
+audio_bitrate: "192k"
+
+# Optional mode: if the selected video model produces native audio, keep it
+# instead of replacing it with TTS narration.
+prefer_native_audio: false

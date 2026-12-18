@@ -1,0 +1,10 @@
+# Project-relative paths. All downloaded model weights stay inside models_cache/.
+
+models_cache_dir: "models_cache"
+default_output_dir: "data/outputs"
+audio_subdir: "audio"
+clips_subdir: "clips"
+merged_subdir: "merged"
+final_subdir: "final"
+temp_subdir: "temp"
+logs_subdir: "logs"

@@ -1,0 +1,72 @@
+# Model registry and supply-chain allow-list.
+# All non-secret model settings live here. Secrets (HF_TOKEN) live ONLY in .env.
+
+# Allowed download origin (enforced by supply-chain checks).
+allowed_download_host: "huggingface.co"
+
+# Only repos explicitly listed here may be loaded at runtime.
+allowed_repo_ids:
+  - "hexgrad/Kokoro-82M"
+  - "edge-tts/neural"
+  - "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+  - "Lightricks/LTX-Video"
+
+# Active engine selections (must match keys under tts_models / video_models).
+active_tts_model: "edge"
+active_video_model: "wan_1_3b"
+
+# Text-to-Speech model definitions.
+tts_models:
+  edge:
+    engine: "edge"
+    repo_id: "edge-tts/neural"
+    revision: "main"
+    trust_remote_code: false
+    safetensors_only: true
+    device: "cpu"
+    lang_code: "en-US"
+    voice: "en-US-AriaNeural"
+    speed: 1.0
+
+  kokoro:
+    engine: "kokoro"
+    repo_id: "hexgrad/Kokoro-82M"
+    # Replace with a 40-character commit SHA to strictly pin the revision.
+    revision: "main"
+    trust_remote_code: false
+    safetensors_only: true
+    device: "cuda:0"
+    lang_code: "a"        # 'a' = American English, 'b' = British English
+    voice: "af_heart"
+    speed: 1.0
+
+# Video generation model definitions (tuned for 8 GB VRAM).
+video_models:
+  wan_1_3b:
+    engine: "wan"
+    repo_id: "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+    # Replace with a 40-character commit SHA to strictly pin the revision.
+    revision: "main"
+    trust_remote_code: false
+    safetensors_only: true
+    dtype: "bfloat16"     # Supported natively on RTX 50-series Blackwell
+    supports_native_audio: false
+    use_native_audio: false
+    negative_prompt: "blurry, low quality, distorted, watermark, text, static frame, artifacts"
+    num_inference_steps: 16
+    guidance_scale: 5.0
+    flow_shift: 3.0
+
+  ltx_video_2b:
+    engine: "ltx"
+    repo_id: "Lightricks/LTX-Video"
+    # Replace with a 40-character commit SHA to strictly pin the revision.
+    revision: "main"
+    trust_remote_code: false
+    safetensors_only: true
+    dtype: "bfloat16"
+    supports_native_audio: false
+    use_native_audio: false
+    negative_prompt: "worst quality, inconsistent motion, blurry, jittery, distorted, watermark"
+    num_inference_steps: 25
+    guidance_scale: 3.0
